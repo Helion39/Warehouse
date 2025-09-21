@@ -1,0 +1,85 @@
+package configs
+
+import (
+	"github.com/spf13/viper"
+)
+
+type App struct {
+	AppPort string `json:"app_port"`
+	AppEnv  string `json:"app_env"`
+}
+
+type PsqlDB struct {
+	Host      string `json:"host"`
+	Port      string `json:"port"`
+	User      string `json:"user"`
+	Password  string `json:"password"`
+	DBName    string `json:"db_name"`
+	DBMaxOpen int    `json:"db_max_open"`
+	DBMaxIdle int    `json:"db_max_idle"`
+	SSLMode   string `json:"ssl_mode"`
+}
+
+type RabbitMQ struct {
+	Host     string `json:"host"`
+	Port     string `json:"port"`
+	User     string `json:"user"`
+	Password string `json:"password"`
+}
+
+type Redis struct {
+	Host string `json:"host"`
+	Port string `json:"port"`
+}
+
+type Email struct {
+	Host     string `json:"host"`
+	Port     int    `json:"port"`
+	User     string `json:"user"`
+	Password string `json:"password"`
+	From     string `json:"from"`
+}
+
+type Config struct {
+	App      App      `json:"app"`
+	Psql     PsqlDB   `json:"psql"`
+	RabbitMQ RabbitMQ `json:"rabbitmq"`
+	Redis    Redis    `json:"redis"`
+	Email    Email    `json:"email"`
+}
+
+func NewConfig() *Config {
+	return &Config{
+		App: App{
+			AppPort: viper.GetString("APP_PORT"),
+			AppEnv:  viper.GetString("APP_PORT"),
+		},
+		Psql: PsqlDB{
+			Host:      viper.GetString("DATABASE_HOST"),
+			Port:      viper.GetString("DATABASE_PORT"),
+			User:      viper.GetString("DATABASE_USER"),
+			Password:  viper.GetString("DATABASE_PASSWORD"),
+			DBName:    viper.GetString("DATABASE_NAME"),
+			DBMaxOpen: viper.GetInt("DATABASE_MAX_OPEN_CONNECTION"),
+			DBMaxIdle: viper.GetInt("DATABASE_MAX_IDLE_CONNECTION"),
+			SSLMode:   viper.GetString("DATABASE_SSLMODE"),
+		},
+		RabbitMQ: RabbitMQ{
+			Host:     viper.GetString("RABBITMQ_HOST"),
+			Port:     viper.GetString("RABBITMQ_PORT"),
+			User:     viper.GetString("RABBITMQ_USER"),
+			Password: viper.GetString("RABBITMQ_PASSWORD"),
+		},
+		Redis: Redis{
+			Host: viper.GetString("REDIS_HOST"),
+			Port: viper.GetString("REDIS_PORT"),
+		},
+		Email: Email{
+			Host:     viper.GetString("EMAIL_HOST"),
+			Port:     viper.GetInt("EMAIL_PORT"),
+			User:     viper.GetString("EMAIL_USER"),
+			Password: viper.GetString("EMAIL_PASSWORD"),
+			From:     viper.GetString("EMAIL_FROM"),
+		},
+	}
+}

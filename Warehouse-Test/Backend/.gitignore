@@ -1,0 +1,57 @@
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Service-specific environment files
+api-gateway/.env
+user-service/.env
+product-service/.env
+merchant-service/.env
+notification-service/.env
+transaction-service/.env
+warehouse-service/.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Build artifacts
+bin/
+dist/
+build/
+
+# Docker
+.dockerignore
+
+# Database backups
+*.sql
+backup_*.sql
+
+# Temporary files
+tmp/
+temp/
+
+# Test coverage
+coverage/
+*.out
+
+# Go specific
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.tmp
+go.work 
